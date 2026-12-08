@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS todos (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  detail TEXT,
+  tier TEXT NOT NULL,
+  brands JSONB NOT NULL DEFAULT '[]'::jsonb,
+  done BOOLEAN NOT NULL DEFAULT FALSE,
+  carried_over BOOLEAN NOT NULL DEFAULT FALSE,
+  carried_days TEXT,
+  is_new BOOLEAN NOT NULL DEFAULT FALSE,
+  day TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  done_at TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS todos_day_idx ON todos (day);
+CREATE INDEX IF NOT EXISTS todos_tier_idx ON todos (tier);
